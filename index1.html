@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<input id="value" type="number" placeholder="Nhập giá trị" oninput="convert()">
+<select id="type" onchange="convert()">
+    <option value="footToMeter">Feet ➜ Meter</option>
+    <option value="meterToFoot">Meter ➜ Feet</option>
+</select>
+
+<p>Kết quả: <span id="result"></span></p>
+
+
+<script>
+    function Calcmetter(foot) {
+        return 0.305 * foot;
+    }
+
+    function Calcfoot(metter) {
+        return 0.305 * meter;
+    }
+
+    function convert() {
+        let value = Number(document.getElementById("value").value);
+        let type = document.getElementById("type").value;
+        let result = document.getElementById("result");
+        if (type == "footToMeter") {
+            result.innerText = Calcmetter(value) + "metter";
+
+        } else {
+            result.innerText = Calcfoot(value) + "foot";
+        }
+    }
+
+
+</script>
+</body>
+</html>
